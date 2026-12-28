@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="icon.png">
+<title>Back to ClipMaker</title>
+<body style="font:18px system-ui,sans-serif;padding:40px;max-width:36em;background:#111;color:#eee">
+<h1>Back to ClipMaker</h1>
+<p id="msg">Sending you back to ClipMaker on this PC.</p>
+<p><a id="go" style="color:#8ab4ff" hidden>Finish connecting</a></p>
+<script>
+// Buffer only returns to https pages. This one hands the answer to ClipMaker on the same PC and nowhere else.
+const q = new URLSearchParams(location.search), port = Number((q.get("state") || "").split(".")[0]);
+const msg = document.getElementById("msg"), go = document.getElementById("go");
+if (q.get("code") && Number.isInteger(port) && port >= 8700 && port <= 8899) {
+  const url = "http://127.0.0.1:" + port + "/buffer?" + new URLSearchParams({ code: q.get("code"), state: q.get("state") });
+  go.href = url; go.hidden = false;
+  history.replaceState(null, "", location.pathname);
+  location.replace(url);
+} else {
+  msg.textContent = q.get("error") ? "Buffer wasn't connected. Go back to ClipMaker and try again." : "Nothing to do here. Press Connect Buffer in ClipMaker.";
+}
+</script>
+</body>
+</html>

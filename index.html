@@ -3,113 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClipMaker</title>
-<meta name="description" content="A free Windows program that turns your Twitch streams into short clips.">
-<style>
-:root{color-scheme:dark;--bg:#17131f;--panel:#221c2e;--line:#3a3149;--ink:#f3eef8;--dim:#b3a8c4;--gold:#f0c04f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Segoe UI",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:56px 24px 72px}
-h1{font-size:40px;line-height:1.15;margin:0 0 12px;color:var(--gold)}
-h2{font-size:24px;margin:44px 0 6px}
-p{margin:8px 0 14px}.dim{color:var(--dim);font-size:16px}
-a{color:var(--gold)}li{margin:8px 0}
-fieldset{border:0;padding:0;margin:0}legend{padding:0;font-size:20px;font-weight:600;margin:30px 0 4px}
-label{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:13px 16px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
-label:hover,label:has(:checked){border-color:var(--gold)}
-label small{display:block;color:var(--dim);font-size:15px}
-input{width:20px;height:20px;margin:5px 0 0;accent-color:var(--gold)}
-button{font:inherit;font-weight:600;background:var(--gold);color:#221700;border:0;border-radius:10px;padding:14px 26px;cursor:pointer;margin-top:22px}
-button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#after{border:1px solid var(--gold);border-radius:12px;padding:4px 24px 14px;margin-top:28px}
-footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:16px}
-.red{display:none!important}label:has(:checked) .red{display:block!important;color:#ff7b7b!important;font-weight:600;margin-top:6px}
-</style>
+<title>GrandmaJesus</title>
+<meta name="description" content="GrandmaJesus: VTuber grandma with a halo, Official Once Human creator, and maker of ClipMaker, Farm Run Helper and Once Human Timers.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon-apple.png">
+<link rel="stylesheet" href="site.css">
 </head>
-<body><main>
-<h1>ClipMaker</h1>
-<p>A free Windows program that turns your past Twitch streams into short clips. It finds the good moments, adds captions and chat messages, and can post them for you. You watch and approve every clip before it goes anywhere.</p>
-<p class="dim">Made by GrandmaJesus for friends. It's a small home project, so expect a rough edge or two.</p>
-
-<h2>Get ClipMaker</h2>
-<p>Tick what fits you, and your download is set up to match. You can change all of it later.</p>
-
-<form id="f">
-<fieldset><legend>Before you start</legend>
-<label><input type="checkbox" class="need"><span>My PC runs Windows 10 or 11<small>With about 10 GB free. A long stream needs a bit more while you work on it.</small></span></label>
-<label><input type="checkbox" class="need"><span>Twitch saves my past streams<small>In Twitch's Creator Dashboard: Settings, Stream, Store past broadcasts.</small></span></label>
-<label><input type="checkbox" class="need"><span>I know the transcript takes a while<small>With an NVIDIA graphics card, a stream takes minutes to an hour. Without one it can take all night.</small></span></label>
-</fieldset>
-
-<fieldset><legend>Who picks the clips?</legend>
-<label><input type="radio" name="picker" value="codex" checked><span>ChatGPT, with the plan I have<small>Works by itself. Free plans run out sooner than paid ones.</small></span></label>
-<label><input type="radio" name="picker" value="claudeapp"><span>The Claude app, with the plan I have<small>Uses your plan's limit. You start it from Claude.</small><small class="red">Not automatic: ClipMaker can't send Claude any requests, because Anthropic's rules don't allow other apps to use your Claude plan. You start it from your Claude app each time.</small></span></label>
-<label><input type="radio" name="picker" value="paste"><span>Any AI chat, by copy and paste<small>Free with whatever you use now. A bit more work for you.</small></span></label>
-<label><input type="radio" name="picker" value="local"><span>A free AI on my own PC<small>Uses LM Studio. Slow, private, and needs a decent graphics card.</small></span></label>
-<label><input type="radio" name="picker" value="openai"><span>My OpenAI API key<small>Billed for what you use.</small></span></label>
-<label><input type="radio" name="picker" value="anthropic"><span>My Claude API key<small>Billed for what you use.</small></span></label>
-<label><input type="radio" name="picker" value="gemini"><span>My Google Gemini API key<small>Has a free tier with limits.</small></span></label>
-<label><input type="radio" name="picker" value="gemini"><span>My Google Gemini API key<small>Has a free tier with limits.</small></span></label>
-<label><input type="radio" name="picker" value="hand"><span>Me<small>No AI. You type in the start and end of each clip.</small></span></label>
-</fieldset>
-
-<fieldset><legend>Where do you post?</legend>
-<p class="dim">Tick none if you'd rather get the finished files and post them yourself.</p>
-<label><input type="checkbox" name="side" value="tiktok"><span>TikTok<small>Through Buffer, which has a free plan. You make one account there.</small></span></label>
-<label><input type="checkbox" name="side" value="instagram"><span>Instagram<small>Through the same Buffer account.</small></span></label>
-<label><input type="checkbox" name="side" value="youtube"><span>YouTube<small>Straight to your channel, with release times.</small></span></label>
-</fieldset>
-
-<button id="get" disabled>Download ClipMaker</button>
-<p class="dim" id="why">Tick the three boxes at the top first.</p>
-</form>
-
-<section id="after" hidden tabindex="-1">
-<h2 style="margin-top:20px">Now set it up</h2>
-<ol>
-<li>Find <b>ClipMaker.zip</b> in your Downloads. Right-click it and press <b>Extract All</b>.</li>
-<li>In the new folder, open <b>ClipMaker.exe</b>. Windows may say it protected your PC, because this isn't from a company. Press <b>More info</b>, then <b>Run anyway</b>.</li>
-<li>Wait while it sets itself up. It downloads 1 to 3 GB, then asks you a few questions.</li>
-<li>After that, open it with the <b>ClipMaker</b> shortcut on your desktop. Keep the folder where it is.</li>
-</ol>
-</section>
-
-<h2>What it does with your stuff</h2>
-<p>Your streams, clips and sign-ins stay on your PC. The words from your stream and chat go to the AI you pick, unless that AI runs on your PC. Finished videos go to the platforms you connect. Nothing comes to GrandmaJesus. The <a href="privacy.html">privacy policy</a> has the details.</p>
-<h2>What it does with YouTube</h2>
-<ul>
-<li>Uploads clips you approved to your channel, with a title, description, tags and release time</li>
-<li>Adds subtitles to widescreen videos</li>
-<li>Changes the details or release time of a clip that isn't out yet, or removes it</li>
-<li>Checks whether each clip went public</li>
-</ul>
-<h2>Need help?</h2>
-<p>Ask in the <a href="https://discord.gg/GGK">Grandma's Cottage Discord</a>.</p>
-<footer>GrandmaJesus is on <a href="https://twitch.tv/grandmajesus">Twitch</a> and <a href="https://www.youtube.com/@GrandmaJesus">YouTube</a>. <a href="links.html">All links and projects</a></footer>
+<body>
+<nav class="top" aria-label="Pages"><div><img src="icon.png" alt=""><a href="index.html" aria-current="page">About me</a><a href="clipmaker.html">ClipMaker</a><a href="plugin.html">RuneLite plugin</a><a href="bot.html">Discord bot</a></div></nav>
+<main>
+<img class="banner" src="banner.jpg" alt="GrandmaJesus. She loves you, she sees you." width="1500" height="500">
+<div class="who"><img src="me.jpg" alt="GrandmaJesus, half loving and half scary, holding BaaBaa" width="200" height="200"><div>
+<h1>GrandmaJesus</h1>
+<p>VTuber grandma with a halo. Official Once Human creator. Sweet until she isn't.</p>
+<p>I play Once Human and Old School RuneScape, and I build the little tools I wish I had. My Once Human creator code is <b>GrandmaJesus</b>.</p></div></div>
+<a class="discord" href="https://discord.gg/GGK">Join Grandma's Cottage on Discord<small>Come hang out, ask for help, and see what's new.</small></a>
+<h2>Where to find me</h2>
+<div class="grid">
+<a href="https://twitch.tv/grandmajesus"><b>Twitch</b><small>Live streams</small></a>
+<a href="https://www.youtube.com/@GrandmaJesus"><b>YouTube</b><small>@GrandmaJesus</small></a>
+<a href="https://www.tiktok.com/@grandmajesustv"><b>TikTok</b><small>@grandmajesustv</small></a>
+<a href="https://instagram.com/grandmajesustv"><b>Instagram</b><small>@grandmajesustv</small></a>
+<a href="https://x.com/GrandmaJesusTTV"><b>X</b><small>@GrandmaJesusTTV</small></a>
+</div>
+<h2>Things I've made</h2>
+<div class="grid">
+<a href="clipmaker.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="14" r="5"/><circle cx="13" cy="34" r="5"/><path d="M17 17l22 17M17 31l22-17"/></svg><b>ClipMaker</b><small>Turns your Twitch streams into short clips.</small></a>
+<a href="plugin.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22M24 26C14 27 8 20 8 11c10-1 16 5 16 15zM24 22c0-9 6-15 16-14 0 9-6 15-16 14zM12 42h24"/></svg><b>Farm Run Helper</b><small>A RuneLite plugin that guides your farm runs.</small></a>
+<a href="bot.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></svg><b>Once Human Timers</b><small>A Discord bot that watches the game's timers.</small></a>
+</div>
+<footer>Made by GrandmaJesus. <a href="https://discord.gg/GGK">Grandma's Cottage Discord</a></footer>
 </main>
-<script src="clipmaker-files.js"></script>
-<script>
-const $=q=>document.querySelector(q),need=[...document.querySelectorAll(".need")];
-function ready(){let ok=need.every(x=>x.checked)&&window.CLIPMAKER_FILES;$("#get").disabled=!ok;$("#why").hidden=!!ok;if(!window.CLIPMAKER_FILES)$("#why").textContent="The download didn't load. Refresh this page."}
-$("#f").onchange=ready;ready();
-const table=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?3988292384^n>>>1:n>>>1;return n>>>0});
-const crc=b=>{let c=~0;for(const x of b)c=table[(c^x)&255]^c>>>8;return~c>>>0};
-function zip(files){ // a plain zip: every file stored as it is
- const enc=new TextEncoder,out=[],dir=[];let at=0,d=new Date,time=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,date=(d.getFullYear()-1980)<<9|(d.getMonth()+1)<<5|d.getDate();
- for(const[name,data]of files){const n=enc.encode(name),c=crc(data),h=new DataView(new ArrayBuffer(30)),e=new DataView(new ArrayBuffer(46));
-  h.setUint32(0,0x04034b50,true);e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);
-  for(const[v,o]of[[h,4],[e,6]]){v.setUint16(o,20,true);v.setUint16(o+2,2048,true);v.setUint16(o+6,time,true);v.setUint16(o+8,date,true);v.setUint32(o+10,c,true);v.setUint32(o+14,data.length,true);v.setUint32(o+18,data.length,true);v.setUint16(o+22,n.length,true)}
-  e.setUint32(42,at,true);out.push(new Uint8Array(h.buffer),n,data);dir.push(new Uint8Array(e.buffer),n);at+=30+n.length+data.length}
- const size=dir.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,at,true);
- return new Blob([...out,...dir,new Uint8Array(z.buffer)],{type:"application/zip"})}
-$("#f").onsubmit=async e=>{e.preventDefault();
- const sides=[...document.querySelectorAll("[name=side]:checked")].map(x=>x.value),picker=$("[name=picker]:checked").value;
- const files=Object.entries(window.CLIPMAKER_FILES).map(([n,b])=>["ClipMaker/"+n,Uint8Array.from(atob(b),c=>c.charCodeAt(0))]);
- try{const r=await fetch("ClipMaker.exe");if(!r.ok)throw 0;files.push(["ClipMaker/ClipMaker.exe",new Uint8Array(await r.arrayBuffer())])}catch{$("#why").hidden=false;$("#why").textContent="The download didn't load. Refresh this page.";return}
- files.push(["ClipMaker/choices.json",new TextEncoder().encode(JSON.stringify({picker,sides}))]);
- if(sides.includes("youtube"))try{const r=await fetch("google.json");if(r.ok)files.push(["ClipMaker/google.json",new Uint8Array(await r.arrayBuffer())])}catch{}
- const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download="ClipMaker.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- const s=$("#after");s.hidden=false;s.scrollIntoView({behavior:"smooth",block:"start"});s.focus({preventScroll:true})};
-</script>
 </body>
 </html>
