@@ -68,8 +68,9 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h2 style="margin-top:20px">Now set it up</h2>
 <ol>
 <li>Find <b>ClipMaker.zip</b> in your Downloads. Right-click it and press <b>Extract All</b>.</li>
-<li>In the new folder, open <b>Setup.bat</b>. Windows may say it protected your PC, because this isn't from a company. Press <b>More info</b>, then <b>Run anyway</b>.</li>
-<li>Wait while it downloads 1 to 3 GB. ClipMaker then opens in your browser and asks a few questions.</li>
+<li>In the new folder, open <b>ClipMaker.exe</b>. Windows may say it protected your PC, because this isn't from a company. Press <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Wait while it sets itself up. It downloads 1 to 3 GB, then asks you a few questions.</li>
+<li>After that, open it with the <b>ClipMaker</b> shortcut on your desktop. Keep the folder where it is.</li>
 </ol>
 </section>
 
@@ -104,6 +105,7 @@ function zip(files){ // a plain zip: every file stored as it is
 $("#f").onsubmit=async e=>{e.preventDefault();
  const sides=[...document.querySelectorAll("[name=side]:checked")].map(x=>x.value),picker=$("[name=picker]:checked").value;
  const files=Object.entries(window.CLIPMAKER_FILES).map(([n,b])=>["ClipMaker/"+n,Uint8Array.from(atob(b),c=>c.charCodeAt(0))]);
+ try{const r=await fetch("ClipMaker.exe");if(!r.ok)throw 0;files.push(["ClipMaker/ClipMaker.exe",new Uint8Array(await r.arrayBuffer())])}catch{$("#why").hidden=false;$("#why").textContent="The download didn't load. Refresh this page.";return}
  files.push(["ClipMaker/choices.json",new TextEncoder().encode(JSON.stringify({picker,sides}))]);
  if(sides.includes("youtube"))try{const r=await fetch("google.json");if(r.ok)files.push(["ClipMaker/google.json",new Uint8Array(await r.arrayBuffer())])}catch{}
  const a=document.createElement("a");a.href=URL.createObjectURL(zip(files));a.download="ClipMaker.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
