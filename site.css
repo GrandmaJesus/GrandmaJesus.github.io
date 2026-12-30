@@ -27,3 +27,5 @@ a{color:var(--gold)}li{margin:8px 0}
 .mock{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;background:var(--panel);padding:14px 18px;max-width:420px;margin:14px 0}
 .mock p{display:flex;justify-content:space-between;gap:16px;margin:4px 0;font-size:16px}.mock span{color:var(--gold)}
 footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:16px}
+.get{display:inline-block;font-weight:600;background:var(--gold);color:#221700;text-decoration:none;border-radius:10px;padding:14px 30px;font-size:20px}
+.shot{margin:24px 0}.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.shot figcaption{color:var(--dim);font-size:16px;margin-top:6px}
